@@ -16,7 +16,7 @@ param(
     [switch]$EnforceSignatureCheck
 )
 $ErrorActionPreference='Stop'
-$folders = @(Get-ChildItem -LiteralPath $RepoPath -Directory | Where-Object { $_.Name -notmatch '^(\.|0 -|_|tools$|tests$|assets$)' })
+$folders = @(Get-ChildItem -LiteralPath $RepoPath -Directory | Where-Object { $_.Name -notmatch '^(\.|0 -|_|tools$|tests$|docs$|assets$)' })
 if (-not $All) {
     foreach ($requested in $Name) {
         if ($requested -notin $folders.Name) { throw "Unknown remediation folder: $requested" }

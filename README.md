@@ -30,6 +30,16 @@ This repository provides a growing library of detection and remediation scripts 
 
 ## Quickstart
 
+[Browse the searchable catalog](https://jayrha.github.io/intune-remediation-scripts/) · [Offline copy](docs/index.html) · [Import guide](tools/README.md)
+
+From a local clone, preview one package without signing in or creating anything.
+
+```powershell
+./tools/Import-RemediationScripts.ps1 -Name 'Activate-Numlock' -WhatIf
+```
+
+The [WinRE checks](Check-WinRE-Health/) are two independent detections. They have no remediation partner.
+
 ### Deploy a script package in Intune
 
 1. Open the [**Intune Portal**](https://intune.microsoft.com/) and navigate to **Devices** > **Scripts and remediations**
@@ -75,7 +85,13 @@ flowchart LR
     Verify --> Report
 ```
 
+## Bulk import
+
+Use the [optional import tool](tools/README.md) to preview and import selected packages without assigning them to devices.
+
 ## Contributing
+
+Run `python tools/build_catalog.py` after adding or renaming scripts. Optional topic overrides live in `tools/topics.json`.
 
 We love contributions from the Intune community! Here's how you can help:
 
@@ -112,7 +128,3 @@ This project is available under the terms in [LICENSE](LICENSE).
 
 [Articles and guides](https://jannikreinhard.com/) · [Repository index](https://github.com/JayRHa/.github/blob/main/REPOSITORIES.md)
 <!-- jr-brand-footer:end -->
-
-## Bulk import
-
-Use the [optional import tool](tools/README.md) to preview and import selected packages without assigning them to devices.
