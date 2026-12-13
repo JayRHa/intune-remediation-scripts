@@ -25,6 +25,10 @@ try {
     Check-Exit $health 1
     Set-Content $xml '<WindowsRE><InstallState state="1"/><WinreLocation offset="1234" path="\Custom"/></WindowsRE>'
     Check-Exit $health 0
+    $enabled = Get-Content $xml -Raw
+    Set-Content $xml ($enabled.Replace('state="1"', 'state="0"'))
+    Check-Exit $health 1
+    Set-Content $xml $enabled
     Check-Exit $image 1
     Set-Content (Join-Path $volume 'Custom/Winre.wim') 'synthetic'
     Check-Exit $image 0

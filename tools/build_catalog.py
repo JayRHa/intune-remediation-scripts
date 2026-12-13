@@ -8,6 +8,7 @@ from urllib.parse import quote
 tools = Path(__file__).resolve().parent
 root = tools.parent
 repo = "https://github.com/JayRHa/intune-remediation-scripts"
+notes = json.loads((tools / "notes.json").read_text(encoding="utf-8"))
 topics = json.loads((tools / "topics.json").read_text(encoding="utf-8"))
 
 
@@ -25,13 +26,17 @@ def render(folder):
         kind = "Single file" if len(scripts) == 1 else "Multiple files"
     docs = int(any(p.lower() == "readme.md" for p in files))
     topic = escape(topics.get(folder.name, "Windows & devices"))
+    info = ""
+    if folder.name in notes:
+        info = (f'<p>{escape(notes[folder.name])}</p>'
+                '<p class="minor">Source reviewed · Windows pilot pending</p>')
     name = quote(folder.name)
     attrs = 'target="_blank" rel="noopener noreferrer"'
     links = "".join(f'<p><a {attrs} href="{repo}/blob/main/{name}/{quote(p)}">{escape(p)}</a></p>'
                     for p in files if p.lower().endswith((".ps1", ".md", ".json")))
     return (f'<article data-topic="{topic}" data-type="{kind}" data-doc="{docs}">'
             f'<div class="eyebrow">{topic}</div><h3><a href="{repo}/tree/main/{name}" {attrs}>'
-            f'{escape(folder.name)} <span>↗</span></a></h3><p class="minor">{kind}</p>'
+            f'{escape(folder.name)} <span>↗</span></a></h3><p class="minor">{kind}</p>{info}'
             f'<details><summary>View source files</summary><div class="body">{links}</div></details></article>')
 
 

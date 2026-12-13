@@ -1,6 +1,6 @@
 <#
-Version: 1.0
-Author: 
+Version: 1.1
+Author:
 - Joey Verlinden (joeyverlinden.com)
 - Andrew Taylor (andrewstaylor.com)
 - Florian Slazmann (scloud.work)
@@ -9,14 +9,24 @@ Script: remediation_Activate-Numlock
 Description:
 Hint: This is a community script. There is no guarantee for this. Please check thoroughly before running.
 Version 1.0: Init
-Run as: User
+Run as: System
 Context: 64 Bit
-#> 
+#>
 
-try{
-    Set-ItemProperty -Path 'Registry::HKU\.DEFAULT\Control Panel\Keyboard' -Name "InitialKeyboardIndicators" -Value "2"
-    Write-Host "Numlock at Startup successfully removed"
-
-}catch{
-    Write-Error "Error removing Numlock at Startup"
+$key = 'Registry::HKEY_USERS\.DEFAULT\Control Panel\Keyboard'
+$name = 'InitialKeyboardIndicators'
+try {
+    $flags = [uint32](Get-ItemPropertyValue -LiteralPath $key -Name $name -ErrorAction Stop)
+    $updated = [string]($flags -bor 2)
+    if ($updated -ne [string]$flags) {
+        Set-ItemProperty -LiteralPath $key -Name $name -Value $updated -ErrorAction Stop
+    }
+    if ((Get-ItemPropertyValue -LiteralPath $key -Name $name -ErrorAction Stop) -ne $updated) {
+        throw 'Verification failed'
+    }
+    Write-Output 'Num Lock enabled for sign-in'
+    exit 0
+} catch {
+    Write-Warning "Unable to verify keyboard settings: $_"
+    exit 2
 }

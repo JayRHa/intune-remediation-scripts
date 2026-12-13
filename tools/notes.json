@@ -1,0 +1,13 @@
+{
+  "Activate-Numlock": "Windows sign-in keyboard state. Use 64-bit SYSTEM for the default profile. Detection exits 0 when the Num Lock bit is enabled. Offline registry tests cover enabled, disabled and preserved flags.",
+  "Add-Winget-App": "Use 64-bit SYSTEM with App Installer available. Set the same exact package ID in both files. Detection reports a match or exits 1 for a missing package. Empty IDs are rejected.",
+  "AutomaticTimezone": "Automatic time zone and sync settings. Requires elevated 64-bit Windows access and approved location settings. Detection prints Compliant when both registry checks match.",
+  "BlackLotus-Mitigation": "Secure Boot review for managed Windows endpoints. Requires SYSTEM and an approved maintenance plan. A detection result requires verification against current Microsoft guidance. Check recovery readiness before changes.",
+  "BlockAADWorkplaceJoin": "Checks the machine Workplace Join policy. Elevated rights are needed for remediation. Detection returns 0 when the policy value is 1. Confirm the intended enrollment model.",
+  "Change-MultipleRegistryKeys": "Edit the desired values in both scripts. Use a user or machine context appropriate to the registry hive. Detection returns 0 when all configured values match.",
+  "Change-Registry-Key-Generic": "Registry template. Fill in the empty path, name and desired value before use. Context depends on the hive. A matching value prints Compliant.",
+  "Check-DiskHealth": "Read the Windows System event log with elevated permissions. Reports matches for disk event 11 on Harddisk0 in a small sample. This is a signal for investigation, not a complete disk assessment.",
+  "Check-PNPDevices": "Run elevated on a Windows pilot with local support available. Detection lists problem devices. Remediation can remove and rescan devices, interrupting peripherals.",
+  "Check-WinRE-Health": "Use 64-bit SYSTEM. Check configuration and image availability independently. Exit 0 means the selected check passed. The two scripts have synthetic XML and volume tests.",
+  "Install-WindowsUpdates": "Uses Windows Update under SYSTEM. Detection lists pending updates or reports no pending updates. Review restart and maintenance policies before installation."
+}

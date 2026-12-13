@@ -14,17 +14,21 @@ Context: 64 Bit
 #> 
 
 $appid = ""
+if ([string]::IsNullOrWhiteSpace($appid)) {
+    Write-Warning 'Configure the package ID in both scripts before deployment.'
+    exit 2
+}
 
 $ResolveWingetPath = Resolve-Path "C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_*_x64__8wekyb3d8bbwe"
 if ($ResolveWingetPath){
        $WingetPath = $ResolveWingetPath[-1].Path
 }else{
-       exit 0
+       exit 2
 }
 start-sleep -seconds 10
 
 $Winget = $WingetPath + "\winget.exe"
-$wingettest = &$winget list --id $appid
+$wingettest = &$winget list --id $appid --exact
 if ($wingettest -like "*$appid*"){
 Write-Host "Found it!"
 exit 0

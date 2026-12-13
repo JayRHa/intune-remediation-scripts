@@ -20,4 +20,5 @@ jobs:
           set -euo pipefail
           pwsh -NoProfile -File tests/Import-RemediationScripts.Tests.ps1
           pwsh -NoProfile -File tests/WinRE.Tests.ps1
+          pwsh -NoProfile -File tests/Keyboard.Tests.ps1
           python tools/build_catalog.py --check

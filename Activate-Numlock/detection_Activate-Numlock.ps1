@@ -1,6 +1,6 @@
 <#
-Version: 1.0
-Author: 
+Version: 1.1
+Author:
 - Joey Verlinden (joeyverlinden.com)
 - Andrew Taylor (andrewstaylor.com)
 - Florian Slazmann (scloud.work)
@@ -9,14 +9,21 @@ Script: detection_Activate-Numlock
 Description:
 Hint: This is a community script. There is no guarantee for this. Please check thoroughly before running.
 Version 1.0: Init
-Run as: User
+Run as: System
 Context: 64 Bit
-#> 
+#>
 
-if ("0" -eq (Get-ItemProperty -Path 'Registry::HKU\.DEFAULT\Control Panel\Keyboard' -Name "InitialKeyboardIndicators").InitialKeyboardIndicators) {
-	Write-Host "Numlock at Startup not found"
-	exit 0
-}else{
-	Write-Host "Numlock at Startup found"
-	Exit 1
+$key = 'Registry::HKEY_USERS\.DEFAULT\Control Panel\Keyboard'
+$name = 'InitialKeyboardIndicators'
+try {
+    $flags = [uint32](Get-ItemPropertyValue -LiteralPath $key -Name $name -ErrorAction Stop)
+    if (($flags -band 2) -eq 2) {
+        Write-Output 'Num Lock enabled for sign-in'
+        exit 0
+    }
+    Write-Output 'Num Lock disabled for sign-in'
+    exit 1
+} catch {
+    Write-Warning "Unable to verify keyboard settings: $_"
+    exit 2
 }

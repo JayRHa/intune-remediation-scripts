@@ -30,6 +30,8 @@ This repository provides a growing library of detection and remediation scripts 
 
 ## Quickstart
 
+[Which Intune script checks for Windows updates? Watch the 20-second walkthrough](https://raw.githubusercontent.com/JayRHa/intune-remediation-scripts/main/assets/catalog.mp4)
+
 [Browse the searchable catalog](https://jayrha.github.io/intune-remediation-scripts/) · [Offline copy](docs/index.html) · [Import guide](tools/README.md)
 
 From a local clone, preview one package without signing in or creating anything.
